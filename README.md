@@ -2,7 +2,7 @@
 
 Free-hand gesture control of the arm: a camera sees the operator's hand, MediaPipe recognizes
 the gesture, and each gesture sends one or more commands (save pose, gripper, run the sequence,
-teach mode) to the `llm_app` skill, which dispatches them to `generic_arm_controller` exactly
+teach mode) to the `llm_app` skill, which dispatches them to `arise_arm_controller` exactly
 like typed or spoken commands.
 
 How it fits the whole stack, the safety rules and the teaching workflow are in
