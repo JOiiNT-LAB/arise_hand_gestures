@@ -6,6 +6,8 @@
   [`ros2_arise_vulcanexus`](https://github.com/JOiiNT-LAB/ros2_arise_vulcanexus) (`ros2_ws/src/hand_gestures`).
 - Package renamed `hand_gestures` → `arise_hand_gestures` (Python module, launch `package=`, install paths).
   Node, topic, launch-file and config-file names are unchanged.
+- The skill action type is now `arise_llm_app_msgs/action/LlmApp` (package renamed in `arise_llm_app`);
+  the action name `/skill/llm_app` is unchanged.
 
 ## 0.1.0 (2026-12-19, v1)
 

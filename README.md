@@ -19,7 +19,7 @@ ros2 launch arise_hand_gestures hand_gestures.launch.py start_camera:=false \
 
 It is also started by `enable_gestures:=true` in `arm_gz_bringup/bringup.launch.py`
 (simulation). Commands need the `llm_app` skill running
-(`ros2 launch llm_app llm_app.launch.py`; in simulation `enable_llm:=true`, the default); with `dry_run:=true` they are only logged.
+(`ros2 launch arise_llm_app llm_app.launch.py`; in simulation `enable_llm:=true`, the default); with `dry_run:=true` they are only logged.
 
 | Argument | Default | Effect |
 |---|---|---|
@@ -155,10 +155,10 @@ The pure modules need no ROS; `test_gesture_labels` also checks the constants ag
 - Launch files: `launch/hand_gestures.launch.py` (optional `v4l2_camera` + detector + commander) and `launch/sunrise_commander.launch.py` (a commander named `sunrise_commander`, Sunrise input only).
 - Published: `/humans/bodies/<body_id>/gesture` (`hri_msgs/Gesture`), `/humans/bodies/tracked` (`hri_msgs/IdsList`), `~/debug_image` when `publish_debug_image` is set [`detector_node.py:HandGestureDetector`]; `~/state` (`std_msgs/String`, transient local) [`commander_node.py:GestureCommander`].
 - Subscribed: `image_topic` (`sensor_msgs/Image`, `rgb8`/`bgr8`), `gesture_topic`, `/teach_mode` (`std_msgs/Bool`, transient local), optional `sunrise_gesture_topic` / `sunrise_speech_topic`.
-- Action client: `skill_action` (default `/skill/llm_app`, type `llm_app_skill_msgs/action/LlmApp`) [`commander_node.py:GestureCommander._send_next`].
+- Action client: `skill_action` (default `/skill/llm_app`, type `arise_llm_app_msgs/action/LlmApp`) [`commander_node.py:GestureCommander._send_next`].
 - Pure modules (no ROS): `gesture_filter.GestureFilter`, `command_mapping.{load_mapping, parse_mapping, resolve_intent, CommandMapper}`, `gesture_labels`, `image_conversion.image_to_rgb`, `sunrise_events.{gesture_event, speech_event}`.
 - Config: `config/hand_gestures.yaml`, `gesture_mapping.yaml`, `demo_mapping.yaml`, `sunrise_mapping.yaml`.
-- Depends on the [`llm_app_skill_msgs`](../llm_app/llm_app_skill_msgs/README.md) action definition.
+- Depends on the [`arise_llm_app_msgs`](https://github.com/JOiiNT-LAB/arise_llm_app/blob/arise-v2/arise_llm_app_msgs/README.md) action definition.
 
 ## Invariants
 

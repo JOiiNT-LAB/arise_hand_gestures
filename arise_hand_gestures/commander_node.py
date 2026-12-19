@@ -33,7 +33,7 @@ import time
 
 from ament_index_python.packages import get_package_share_directory
 from hri_msgs.msg import Gesture
-from llm_app_skill_msgs.action import LlmApp
+from arise_llm_app_msgs.action import LlmApp
 import rclpy
 from rclpy.action import ActionClient
 from rclpy.executors import ExternalShutdownException
