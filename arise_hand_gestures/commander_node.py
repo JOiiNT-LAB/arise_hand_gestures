@@ -42,9 +42,9 @@ from rclpy.qos import DurabilityPolicy, qos_profile_sensor_data, QoSProfile, Rel
 from std_msgs.msg import Bool, String
 from std_skills.msg import Meta, Result as SkillResult
 
-from hand_gestures import gesture_labels, sunrise_events
-from hand_gestures.command_mapping import CommandMapper, load_mapping, resolve_intent
-from hand_gestures.gesture_filter import GestureFilter
+from arise_hand_gestures import gesture_labels, sunrise_events
+from arise_hand_gestures.command_mapping import CommandMapper, load_mapping, resolve_intent
+from arise_hand_gestures.gesture_filter import GestureFilter
 
 try:  # Sunrise's messages, built from its repository; only needed for the Sunrise input
     from sunrise_msgs.msg import Gesture as SunriseGesture, Transcription as SunriseTranscription
@@ -57,7 +57,7 @@ class GestureCommander(Node):
     def __init__(self):
         super().__init__('gesture_commander')
         default_mapping = os.path.join(
-            get_package_share_directory('hand_gestures'), 'config', 'gesture_mapping.yaml')
+            get_package_share_directory('arise_hand_gestures'), 'config', 'gesture_mapping.yaml')
         self.declare_parameter('gesture_topic', '/humans/bodies/operator/gesture')
         # Sunrise input (empty: off), e.g. /human/body/person1/gesture
         self.declare_parameter('sunrise_gesture_topic', '')

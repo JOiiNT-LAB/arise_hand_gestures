@@ -24,7 +24,7 @@ from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
-    config_dir = PathJoinSubstitution([FindPackageShare('hand_gestures'), 'config'])
+    config_dir = PathJoinSubstitution([FindPackageShare('arise_hand_gestures'), 'config'])
     args = [
         DeclareLaunchArgument(
             'start_camera', default_value='true',
@@ -65,7 +65,7 @@ def generate_launch_description():
         condition=IfCondition(LaunchConfiguration('start_camera')),
     )
     detector = Node(
-        package='hand_gestures',
+        package='arise_hand_gestures',
         executable='hand_gesture_detector',
         output='screen',
         parameters=[LaunchConfiguration('params_file'), {
@@ -75,7 +75,7 @@ def generate_launch_description():
         }],
     )
     commander = Node(
-        package='hand_gestures',
+        package='arise_hand_gestures',
         executable='gesture_commander',
         output='screen',
         parameters=[LaunchConfiguration('params_file'), {

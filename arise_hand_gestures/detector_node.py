@@ -34,8 +34,8 @@ from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Image
 
-from hand_gestures import gesture_labels
-from hand_gestures.image_conversion import image_to_rgb
+from arise_hand_gestures import gesture_labels
+from arise_hand_gestures.image_conversion import image_to_rgb
 
 # MediaPipe hand skeleton, for the debug image.
 _HAND_CONNECTIONS = ((0, 1), (1, 2), (2, 3), (3, 4), (0, 5), (5, 6), (6, 7), (7, 8),

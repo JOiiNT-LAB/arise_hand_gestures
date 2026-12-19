@@ -16,8 +16,8 @@
 
 import os
 
-from hand_gestures.command_mapping import (CommandMapper, load_mapping, parse_mapping,
-                                           resolve_intent)
+from arise_hand_gestures.command_mapping import (CommandMapper, load_mapping, parse_mapping,
+                                                 resolve_intent)
 import pytest
 
 DEFAULT_MAPPING = os.path.join(os.path.dirname(__file__), '..', 'config',

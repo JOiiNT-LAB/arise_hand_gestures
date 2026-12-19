@@ -14,7 +14,7 @@
 
 """Tests for the Sunrise message translation (no ROS needed)."""
 
-from hand_gestures.sunrise_events import gesture_event, HAND, speech_event, TOUCH
+from arise_hand_gestures.sunrise_events import gesture_event, HAND, speech_event, TOUCH
 import pytest
 
 

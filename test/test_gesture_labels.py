@@ -14,7 +14,7 @@
 
 """Tests for the gesture names (no ROS needed, except the hri_msgs cross-check)."""
 
-from hand_gestures import gesture_labels as gl
+from arise_hand_gestures import gesture_labels as gl
 import pytest
 
 

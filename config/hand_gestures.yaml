@@ -1,4 +1,4 @@
-# Parameters of the two nodes (see hand_gestures/README.md). The launch file overrides
+# Parameters of the two nodes (see README.md). The launch file overrides
 # image_topic, mapping_file, dry_run and publish_debug_image from its arguments.
 hand_gesture_detector:
   ros__parameters:

@@ -16,7 +16,7 @@ from glob import glob
 
 from setuptools import find_packages, setup
 
-NAME = 'hand_gestures'
+NAME = 'arise_hand_gestures'
 
 setup(
     name=NAME,

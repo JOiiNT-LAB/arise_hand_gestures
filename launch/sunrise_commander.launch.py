@@ -30,7 +30,7 @@ from launch_ros.substitutions import FindPackageShare
 
 
 def generate_launch_description():
-    config_dir = PathJoinSubstitution([FindPackageShare('hand_gestures'), 'config'])
+    config_dir = PathJoinSubstitution([FindPackageShare('arise_hand_gestures'), 'config'])
     args = [
         DeclareLaunchArgument(
             'gesture_topic', default_value='/human/body/person1/gesture',
@@ -47,7 +47,7 @@ def generate_launch_description():
             description='Log the intents instead of sending them'),
     ]
     commander = Node(
-        package='hand_gestures',
+        package='arise_hand_gestures',
         executable='gesture_commander',
         name='sunrise_commander',
         output='screen',

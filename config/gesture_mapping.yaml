@@ -1,4 +1,4 @@
-# Gesture -> llm_app intents (see hand_gestures/README.md).
+# Gesture -> llm_app intents (see README.md).
 #
 # Gesture names are the hri_msgs/Gesture constants recognized by the MediaPipe model:
 # CLOSED_FIST, OPEN_PALM, POINTING_UP, THUMB_DOWN, THUMB_UP, VICTORY, LOVE (the "I love

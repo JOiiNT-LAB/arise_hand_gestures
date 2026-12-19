@@ -16,7 +16,7 @@
 
 import array
 
-from hand_gestures.image_conversion import image_to_rgb
+from arise_hand_gestures.image_conversion import image_to_rgb
 import numpy as np
 import pytest
 

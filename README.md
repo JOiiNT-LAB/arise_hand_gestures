@@ -1,4 +1,4 @@
-# hand_gestures
+# arise_hand_gestures
 
 Free-hand gesture control of the arm: a camera sees the operator's hand, MediaPipe recognizes
 the gesture, and each gesture sends one or more commands (save pose, gripper, run the sequence,
@@ -11,9 +11,9 @@ How it fits the whole stack, the safety rules and the teaching workflow are in
 ## Run
 
 ```bash
-ros2 launch hand_gestures hand_gestures.launch.py dry_run:=true publish_debug_image:=true  # tuning, nothing sent
-ros2 launch hand_gestures hand_gestures.launch.py                                         # webcam /dev/video0
-ros2 launch hand_gestures hand_gestures.launch.py start_camera:=false \
+ros2 launch arise_hand_gestures hand_gestures.launch.py dry_run:=true publish_debug_image:=true  # tuning, nothing sent
+ros2 launch arise_hand_gestures hand_gestures.launch.py                                         # webcam /dev/video0
+ros2 launch arise_hand_gestures hand_gestures.launch.py start_camera:=false \
   image_topic:=/camera/camera/color/image_raw                                             # any rgb8/bgr8 image
 ```
 
@@ -131,10 +131,10 @@ only the Sunrise input is unavailable. Launch arguments: `gesture_topic`, `speec
 ## Structure and tests
 
 ```
-hand_gestures/
+arise_hand_gestures/
 ├── launch/hand_gestures.launch.py, sunrise_commander.launch.py
 ├── config/hand_gestures.yaml, gesture_mapping.yaml, sunrise_mapping.yaml
-├── hand_gestures/
+├── arise_hand_gestures/
 │   ├── detector_node.py, image_conversion.py, gesture_labels.py
 │   └── commander_node.py, gesture_filter.py, command_mapping.py, sunrise_events.py
 └── test/  test_image_conversion.py, test_gesture_labels.py, test_gesture_filter.py,
@@ -142,8 +142,8 @@ hand_gestures/
 ```
 
 ```bash
-colcon test --packages-select hand_gestures && colcon test-result --verbose
-python3 -m pytest -p no:anyio src/hand_gestures/test/
+colcon test --packages-select arise_hand_gestures && colcon test-result --verbose
+python3 -m pytest -p no:anyio src/arise_hand_gestures/test/
 ```
 
 The pure modules need no ROS; `test_gesture_labels` also checks the constants against
@@ -180,5 +180,5 @@ The pure modules need no ROS; `test_gesture_labels` also checks the constants ag
 
 ## Verification
 
-- Run: `colcon test --packages-select hand_gestures && colcon test-result --verbose`
-- Run: `python3 -m pytest -p no:anyio src/hand_gestures/test/`
+- Run: `colcon test --packages-select arise_hand_gestures && colcon test-result --verbose`
+- Run: `python3 -m pytest -p no:anyio src/arise_hand_gestures/test/`

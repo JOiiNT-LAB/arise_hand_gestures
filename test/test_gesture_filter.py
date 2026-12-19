@@ -14,7 +14,7 @@
 
 """Tests for the gesture debouncing (no ROS needed)."""
 
-from hand_gestures.gesture_filter import GestureFilter
+from arise_hand_gestures.gesture_filter import GestureFilter
 
 
 def _feed(f, samples):
